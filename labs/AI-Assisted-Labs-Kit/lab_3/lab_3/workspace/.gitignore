@@ -1,0 +1,12 @@
+erp.db
+*.db
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+.hypothesis/
+.env
+genaiconfig.txt
+ai_ledger.jsonl
+*.log

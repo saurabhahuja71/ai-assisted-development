@@ -1,0 +1,29 @@
+# AI-Assisted Agent Development — lab requirements
+# Installed once by setup-course.sh (Lab 0) into the Python that the Jupyter kernel uses.
+# Models: OCI Generative AI through the OpenAI-compatible endpoint (API key in genaiconfig.txt).
+# The coding agent (Cline) is not a Python package: setup-ide.sh installs it.
+# The ap-agent service has its own, much shorter and pinned list: lab_7/workspace/requirements.txt.
+
+# --- Core: model access, structured data, Jupyter --------------------------------- (all labs)
+openai>=1.99,<3
+pydantic>=2.9,<3
+ipykernel>=6.29
+nest_asyncio>=1.6
+markdown>=3.5                      # labui.py renders Markdown cards
+
+# --- Quality gates ----------------------------------------------------------------- (all labs)
+pytest>=8,<10
+ruff>=0.6
+bandit>=1.7
+pytest-cov>=5                      # Lab 6
+hypothesis>=6                      # Lab 6: property-based tests
+
+# --- What the ap-agent is built with ------------------------------------------------
+mcp>=1.10,<2                       # Lab 3: MCP server
+httpx>=0.27                        # Lab 3: REST integration; Lab 5: HTTP client
+langgraph>=1.0,<2                  # Lab 4: stateful workflow
+wayflowcore>=26.1                  # Lab 4: Oracle WayFlow
+fastapi>=0.115                     # Lab 5: REST service
+uvicorn>=0.30
+pyyaml>=6.0                        # contracts, policies, pipeline files
+matplotlib>=3.8                    # Lab 8: productivity and quality
