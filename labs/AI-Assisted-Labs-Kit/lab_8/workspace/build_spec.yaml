@@ -1,0 +1,51 @@
+# OCI DevOps managed build: the same gates as on the developer's machine
+version: 0.1
+component: build
+timeoutInSeconds: 1200
+shell: bash
+env:
+  variables:
+    IMAGE: ap-agent
+  exportedVariables:
+    - APP_VERSION
+steps:
+  - type: Command
+    name: Set the version from the commit
+    timeoutInSeconds: 30
+    command: |
+      export APP_VERSION=$(echo ${OCI_TRIGGER_COMMIT_HASH} | cut -c1-7)
+      [ -n "${APP_VERSION}" ] || export APP_VERSION=manual
+  - type: Command
+    name: Install Python 3.12 on the build runner
+    runAs: root
+    timeoutInSeconds: 300
+    command: |
+      command -v python3.12 || dnf install -y python3.12
+  - type: Command
+    name: Install the check tools
+    timeoutInSeconds: 300
+    command: |
+      python3.12 -m venv .venv
+      .venv/bin/pip install -q -r requirements.txt -r requirements-dev.txt
+  - type: Command
+    name: Lint, security scan and tests
+    timeoutInSeconds: 300
+    command: |
+      set -e
+      .venv/bin/ruff check ap_agent tests
+      .venv/bin/bandit -q -r ap_agent -ll
+      .venv/bin/python -m pytest -q tests checks --cov=ap_agent --cov-fail-under=85
+  - type: Command
+    name: Check the container and pipeline files
+    timeoutInSeconds: 60
+    command: |
+      .venv/bin/python ci/check_config.py
+  - type: Command
+    name: Build the image
+    timeoutInSeconds: 600
+    command: |
+      docker build --build-arg APP_VERSION=${APP_VERSION} -t ${IMAGE}:${APP_VERSION} .
+outputArtifacts:
+  - name: ap_agent_image
+    type: DOCKER_IMAGE
+    location: ${IMAGE}:${APP_VERSION}

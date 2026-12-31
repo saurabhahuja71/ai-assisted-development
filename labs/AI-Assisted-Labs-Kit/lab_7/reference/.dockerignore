@@ -1,0 +1,8 @@
+# allow-list: ignore everything, then name what belongs in the image
+*
+!ap_agent
+!policies
+!requirements.txt
+**/__pycache__/
+**/*.pyc
+ap_agent/testing.py

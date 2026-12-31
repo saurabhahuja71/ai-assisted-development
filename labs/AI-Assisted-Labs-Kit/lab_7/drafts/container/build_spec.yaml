@@ -1,0 +1,22 @@
+# SEEDED DRAFT for the review exercise: typical mistakes of an AI-generated pipeline. Never use it as is.
+version: 0.1
+component: build
+timeoutInSeconds: 6000
+shell: bash
+env:
+  variables:
+    REGISTRY_PASSWORD: Welc0me-2026-prod
+steps:
+  - type: Command
+    name: Build
+    command: |
+      docker build -t ap-agent:latest .
+  - type: Command
+    name: Test
+    command: |
+      pip install pytest
+      pytest tests || true
+outputArtifacts:
+  - name: image
+    type: DOCKER_IMAGE
+    location: ap-agent:latest
