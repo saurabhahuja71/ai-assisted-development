@@ -1,0 +1,6 @@
+{"note": "Invented sample data for the exercise. Collect your own numbers before you draw a conclusion.",
+ "periods": ["4 weeks before", "weeks 1-4 with an agent", "weeks 5-8 with gates and rules"],
+ "changes merged": [21, 38, 34],
+ "median hours from start to pull request": [9.5, 3.8, 4.2],
+ "median hours waiting for review": [5.0, 13.5, 6.0],
+ "changes that needed a fix within 14 days": [3, 11, 4]}

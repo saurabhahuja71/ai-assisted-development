@@ -3,3 +3,5 @@ __MACOSX/
 .ipynb_checkpoints/
 labs.txt
 labs/AI-Assisted-Labs-Kit/genaiconfig.txt
+CONTINUITY.md
+.continuity*

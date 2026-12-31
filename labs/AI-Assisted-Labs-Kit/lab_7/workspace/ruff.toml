@@ -1,0 +1,10 @@
+# Quality rules for every line in this repository, whoever (or whatever) wrote it
+line-length = 130
+target-version = "py310"
+extend-exclude = ["checks", "ci", "governance", "notify_api.py"]      # provided files
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "BLE", "C90", "RET", "SIM", "PLE"]
+
+[lint.mccabe]
+max-complexity = 10

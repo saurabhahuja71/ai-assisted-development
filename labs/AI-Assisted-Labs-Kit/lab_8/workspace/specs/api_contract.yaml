@@ -1,0 +1,15 @@
+# The API contract of the ap-agent service. Written and owned by people; the code must match it.
+security: X-API-Key on every /v1 and /v2 path; /health and /ready are open
+errors: application/problem+json with type, title, status, detail
+operations:
+  - {method: GET,  path: /health,                                   ok: 200, fields: [status, version]}
+  - {method: GET,  path: /ready,                                    ok: 200, fields: [status]}
+  - {method: GET,  path: /v1/exceptions,                            ok: 200, fields: [invoice_number, supplier_id, amount, hold_since]}
+  - {method: POST, path: "/v1/exceptions/{invoice_number}/triage",  ok: 200, fields: [invoice_number, status, route, escalate, reason, thread_id]}
+  - {method: POST, path: "/v1/approvals/{thread_id}",               ok: 200, fields: [invoice_number, status, reviewer]}
+  - {method: POST, path: "/v2/exceptions/{invoice_number}/triage",  ok: 200, fields: [invoice_number, status, route, escalate, reason, policy_ref, action, facts, thread_id]}
+rules:
+  - An unknown invoice or thread is 404; a finished thread is 409; a malformed number is 422; a missing key is 401.
+  - Amounts are strings with two decimals. v2 wraps them as {value, currency}.
+  - release and reject_duplicate return status awaiting_approval; every other route returns completed.
+  - v1 fields never change or disappear. New fields go to v2.

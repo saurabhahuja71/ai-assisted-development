@@ -1,0 +1,2 @@
+[report]
+omit = ap_agent/testing.py

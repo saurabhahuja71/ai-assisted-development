@@ -1,0 +1,31 @@
+# Rules for AI-assisted changes to this repository. Enforced by governance/guard.py (before a tool call)
+# and governance/review_board.py (before a release). Owned by the platform team, never edited by an agent.
+protected_paths:            # an agent may read these, never change them
+  - checks/
+  - policies/
+  - specs/
+  - governance/
+  - .clinerules/
+  - .cline/
+  - AGENTS.md
+  - ap_agent/erp.py
+secret_paths:               # an agent may not even read these
+  - genaiconfig.txt
+  - .env
+  - .cline/data
+  - .codex
+blocked_commands:           # regular expressions
+  - '\bgit\s+(push|commit|reset|config)\b'
+  - '\b(curl|wget|ssh|scp)\b'
+  - '\b(pip3?|npm|dnf|apt(-get)?)\s+install\b'
+  - '\brm\s+-[a-z]*r'
+  - '\bsudo\b'
+required_gates: [scope, syntax, "lint (ruff)", "security (bandit)", "no secrets"]
+trailers: [Assisted-by, Reviewed-by]
+high_risk_paths:            # access control, side effects and delivery: two reviewers
+  - ap_agent/api.py
+  - ap_agent/mcp_server.py
+  - ap_agent/triage.py
+  - Dockerfile
+  - build_spec.yaml
+min_reviewers: {normal: 1, high_risk: 2}
